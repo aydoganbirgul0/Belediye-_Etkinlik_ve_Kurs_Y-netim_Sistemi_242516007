@@ -1,0 +1,28 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Giriş Yap";
+
+}
+
+<h2>Giriş Yap</h2>
+
+@if (ViewBag.Error != null)
+{
+   <div style="color:red">@ViewBag.Error</div>    
+}
+
+<form mwthod ="post">
+    <div>
+        <label>Email</label>
+        <input type="email" name="email" required/>
+    </div>
+
+    <div>
+        <label>Şifre</label>
+        <input type="password" name="sifre" required/>
+    </div>
+
+    <button type="submit">Giriş Yap</button>
+</form>

@@ -1,0 +1,77 @@
+﻿@model List<Belediye__Etkinlik_ve_Kurs_Yönetim_Sistemi.Models.Event>
+
+@{
+    ViewData["Title"] = "Etkinlikler";
+    var userId = Context.Session.GetInt32("UserId");
+}
+
+<h2 class="mb-4 text-center fw-bold">
+    Etkinlik / Kurs Listesi
+</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100 border-0 event-card">
+
+               
+                <div class="card-header bg-warning text-white fw-bold text-center">
+                    @item.Baslik
+                </div>
+
+                <div class="card-body d-flex flex-column">
+
+                  
+                    <p class="card-text text-muted">
+                        @item.Aciklama
+                    </p>
+
+                    <p class="small text-muted mb-1">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        @item.BaslangicTarihi.ToShortDateString()
+                        -
+                        @item.BitisTarihi.ToShortDateString()
+                    </p>
+
+                 
+                    <p class="mb-2">
+                        <i class="fa-solid fa-users"></i>
+                        <strong>Kontenjan:</strong> @item.Kontenjan
+                    </p>
+
+                    @if (item.Kontenjan > 0)
+                    {
+                        <span class="badge bg-success mb-2">
+                            Kayıt Açık
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger mb-2">
+                            Dolu
+                        </span>
+                    }
+
+                    <div class="mt-auto">
+                        @if (userId != null && item.Kontenjan > 0)
+                        {
+                            <a asp-action="Register"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning text-white w-100 fw-bold">
+                                Kayıt Ol
+                            </a>
+                        }
+                        else if (userId == null)
+                        {
+                            <small class="text-danger">
+                                Kayıt olmak için giriş yapınız
+                            </small>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
